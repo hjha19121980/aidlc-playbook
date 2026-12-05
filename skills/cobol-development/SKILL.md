@@ -18,7 +18,7 @@ Prerequisites: an accepted `plan.md` and the standards in `docs/aidlc/standards/
 6. **Compile and fix.** Compile with the shop options and warnings enabled; fix warnings rather than suppressing them. Record the compile listing summary.
 7. **Test.** Unit-test paragraphs with a framework or driver where possible; run regression on representative data; cover zero, maximum, negative, and invalid numeric values, end of file, and error statuses. Compare batch output with the baseline exactly and explain every difference.
 8. **Document.** Update the source header change log with the ticket reference and the plan, and note restart and rerun instructions for batch.
-9. **Review.** Run the `code-review` skill against `cobol.md`, then raise the pull request or change request (`git-create-pr`, `change-request`).
+9. **Review.** Run the `standards-code-review` skill against `cobol.md`, then raise the pull request or change request (`git-create-pr`, `change-request`).
 
 ## Rules
 - No production data in tests unless approved by the Data Privacy Officer; mask or generate data.

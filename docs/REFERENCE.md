@@ -100,13 +100,13 @@
 | `/aidlc-deploy` | AIDLC Stage 5, Deploy. Use for layered AI review of pull requests, addressing review comments, approval gates, and CI/CD with tiered autonomy per environment. The agent acts up to the production gate and never past it. | `review-findings.md`, `release.md` |
 | `/change-request` | Prepare a change request for the change board or approver - scope, risk, impact, test evidence, rollout, and rollback. Use when a process requires formal change approval. | `docs/aidlc/changes/<id>/change-request.md` |
 | `/ci-cd-pipeline` | Design or improve a CI/CD pipeline (build, test, scan, package, deploy) for the platform in use, with gates and no secrets in the repository. Use when setting up or changing delivery. | pipeline files and `release.md` notes |
-| `/code-review` | Review code (a diff, branch, or files) against the language coding standards in docs/aidlc/standards and REVIEW.md, citing rule IDs and ranking findings. Use for any code review before or alongside a pull request review. | a ranked findings report (and `review-findings.md` for a change) |
 | `/containerization` | Create secure, small container images and runtime configuration (health checks, resource limits, non-root user). Use when packaging a service. | container files in the diff |
 | `/feature-flag-rollout` | Plan and implement a progressive rollout with feature flags - audiences, stages, metrics, and a kill switch. Use to reduce release risk. | `docs/aidlc/changes/<id>/rollout-plan.md` |
 | `/infrastructure-as-code` | Write and review infrastructure as code (modules, variables, state, policies) with least privilege, reproducibility, and a plan review. Use for environments and cloud resources. | infrastructure files in the diff |
 | `/release-readiness-review` | Check whether a release is ready - evidence, open defects, risks, operations readiness, and rollback rehearsal, and give a go or no-go recommendation. Use before production authorization. | `docs/aidlc/changes/<id>/readiness-review.md` |
 | `/rollback-and-disaster-recovery` | Define rollback procedures and disaster recovery plans with RTO, RPO, backup, restore, and failover steps, and verify they work. Use before a release and when setting resilience targets. | `docs/aidlc/changes/<id>/rollback-dr.md` |
 | `/sbom-and-license-compliance` | Generate and review a software bill of materials and check third-party licenses against policy before release. Use for every release and when adding dependencies. | `docs/aidlc/security/sbom-<yyyymmdd>.md` plus the SBOM file (CycloneDX or SPDX) |
+| `/standards-code-review` | Review code (a diff, branch, or files) against the language coding standards in docs/aidlc/standards and REVIEW.md, citing rule IDs and ranking findings. Use for any code review before or alongside a pull request review. | a ranked findings report (and `review-findings.md` for a change) |
 
 ## Maintain
 
@@ -178,10 +178,10 @@ The picker on the Installation page installs these sets. Edit them in `catalog/c
 | Everything | All skills and agents | Plan, Design, Build, Test, Deploy, Maintain, Git and GitHub, Foundations | — |
 | Business analyst | Plan skills plus UX and design review, connectors | Plan | `ui-ux-spec`, `design-review`, `aidlc-connectors`, `aidlc-metrics` |
 | Architect | Design skills, analysis, and guardrails | Design | `aidlc-analysis`, `analyze-repository`, `impact-analysis`, `knowledge-index`, `knowledge-graph`, `aidlc-policy-skill`, `aidlc-guardrails`, `aidlc-connectors` |
-| Developer | Build skills, Git and GitHub, project context | Build, Git and GitHub | `aidlc-project-context`, `aidlc-connectors`, `code-review` |
-| Mainframe developer | COBOL development and analysis, code review, Git, and the analysis skills | — | `cobol-development`, `cobol-legacy-analysis`, `code-review`, `aidlc-build`, `analyze-repository`, `impact-analysis`, `knowledge-index`, `knowledge-graph`, `test-strategy`, `defect-triage`, `change-request`, `aidlc-project-context`, `aidlc-connectors`, `git-commit`, `git-create-pr`, `git-review-pr`, `git-pr-comment`, `git-resolve-pr-conflicts` |
-| Tester | Test skills, defects, evals | Test | `aidlc-evals`, `git-create-pr`, `git-pr-comment`, `aidlc-connectors`, `code-review` |
-| DevOps and release | Deploy and Maintain skills, guardrails, Git | Deploy, Maintain, Git and GitHub | `aidlc-guardrails`, `aidlc-review-policy`, `aidlc-connectors`, `code-review` |
+| Developer | Build skills, Git and GitHub, project context | Build, Git and GitHub | `aidlc-project-context`, `aidlc-connectors`, `standards-code-review` |
+| Mainframe developer | COBOL development and analysis, code review, Git, and the analysis skills | — | `cobol-development`, `cobol-legacy-analysis`, `standards-code-review`, `aidlc-build`, `analyze-repository`, `impact-analysis`, `knowledge-index`, `knowledge-graph`, `test-strategy`, `defect-triage`, `change-request`, `aidlc-project-context`, `aidlc-connectors`, `git-commit`, `git-create-pr`, `git-review-pr`, `git-pr-comment`, `git-resolve-pr-conflicts` |
+| Tester | Test skills, defects, evals | Test | `aidlc-evals`, `git-create-pr`, `git-pr-comment`, `aidlc-connectors`, `standards-code-review` |
+| DevOps and release | Deploy and Maintain skills, guardrails, Git | Deploy, Maintain, Git and GitHub | `aidlc-guardrails`, `aidlc-review-policy`, `aidlc-connectors`, `standards-code-review` |
 | Support and operations | Maintain skills and connectors | Maintain | `aidlc-connectors`, `aidlc-metrics` |
 
 The orchestrator (`aidlc-workflow`) is always installed.

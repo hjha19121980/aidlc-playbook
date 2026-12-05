@@ -74,7 +74,7 @@ A skill is a Markdown file (`SKILL.md`) with a short description of *when to use
 | **Specialist skills** | Do one job inside a stage | `grounded-research`, `generate-meeting-minutes`, `jira-to-markdown` (Plan); `threat-modeling`, `api-design` (Design); `analyze-repository`, `impact-analysis`, `knowledge-index`, `knowledge-graph`, `cobol-development` (Build); `unit-test-generation`, `performance-test` (Test); `ci-cd-pipeline`, `release-readiness-review` (Deploy); `incident-response`, `root-cause-analysis` (Maintain) |
 | **Foundation skills** | Set up the rules the others rely on | `aidlc-project-context` (`AGENTS.md`), `aidlc-review-policy` (`REVIEW.md`), `aidlc-policy-skill`, `aidlc-guardrails`, `aidlc-evals`, `aidlc-metrics`, `aidlc-connectors` |
 | **Git skills** | Work with branches, pull requests, and reviews | `git-commit`, `git-create-pr`, `git-review-pr`, `git-pr-comment`, `git-resolve-pr-conflicts`, `git-release-notes` |
-| **Standards-driven skills** | Apply the language standards | `code-review`, `cobol-development` |
+| **Standards-driven skills** | Apply the language standards | `standards-code-review`, `cobol-development` |
 
 A skill is **advisory**: it makes the assistant very likely to follow the process, but it does not force it. Rules that must *always* hold need something deterministic behind them (a required CI check, branch protection, a protected-paths guard). That is what `aidlc-guardrails` and the templates in `docs/aidlc/guards/` and `docs/aidlc/templates/ci/` are for.
 
@@ -97,10 +97,10 @@ Why bother: limited tools are a safety feature, and a separate context keeps the
 | `incident-diagnostician` | read, search, execute | Diagnoses read-only; proposes only through a pull request or an approved runbook |
 | `confidence-gate` | read, search, execute | Adversarial check that decides continue or escalate |
 
-Agents do not talk to each other and do not start themselves. The **main assistant session calls an agent**, waits, and receives its written report. (Mapping: `aidlc-plan` uses `intent-analyst`; `aidlc-design` uses `spec-author`; `aidlc-build` uses `planner`, `researcher`, `code-simplifier`; `aidlc-test` uses `verifier`; `aidlc-deploy`, `code-review`, and `git-review-pr` use `reviewer`; `aidlc-deploy` uses `release-coordinator`; `aidlc-maintain` uses `incident-diagnostician` and `confidence-gate`.)
+Agents do not talk to each other and do not start themselves. The **main assistant session calls an agent**, waits, and receives its written report. (Mapping: `aidlc-plan` uses `intent-analyst`; `aidlc-design` uses `spec-author`; `aidlc-build` uses `planner`, `researcher`, `code-simplifier`; `aidlc-test` uses `verifier`; `aidlc-deploy`, `standards-code-review`, and `git-review-pr` use `reviewer`; `aidlc-deploy` uses `release-coordinator`; `aidlc-maintain` uses `incident-diagnostician` and `confidence-gate`.)
 
 ### 3.4 Standards (`standards/`)
-One document per language or framework, with numbered rules and default severities (for example `JAVA-005 (Important)`). The `code-review` skill and the `reviewer` agent read `docs/aidlc/standards/index.md`, match the changed files to documents, and cite rule IDs in findings. See [section 6](#6-what-each-folder-is-for).
+One document per language or framework, with numbered rules and default severities (for example `JAVA-005 (Important)`). The `standards-code-review` skill and the `reviewer` agent read `docs/aidlc/standards/index.md`, match the changed files to documents, and cite rule IDs in findings. See [section 6](#6-what-each-folder-is-for).
 
 ### 3.5 Connectors (MCP servers)
 Connectors let the assistant read and write systems outside the repository: Git, Figma, Jira, Confluence, and a slot for company-specific ones. They are the assistant's hands in other tools. The `aidlc-connectors` skill defines what each may read and write, and when. Reads come first; writes need confirmation and a named approver.
@@ -167,13 +167,13 @@ In words:
 
 ### 4.3 The three ways a conversation can start
 
-1. **A slash command.** `/aidlc-plan`, `/code-review`, `/git-create-pr`. The assistant loads that exact skill. Works in the terminal agent and in Copilot Chat.
+1. **A slash command.** `/aidlc-plan`, `/standards-code-review`, `/git-create-pr`. The assistant loads that exact skill. Works in the terminal agent and in Copilot Chat.
 2. **A plain request.** "Review this branch against our standards." The assistant matches the request to a skill description (that is why every skill starts with a "Use when..." description) and loads it. The slash command is more reliable; plain requests depend on the assistant choosing correctly.
 3. **An automated trigger (optional, not built in).** The Maintain design is that a script watches a metric, and when a control band is breached it starts the assistant non-interactively to diagnose and write a new `intent.md`. This repository ships the *pieces* (`docs/aidlc/monitoring/bands.yaml`, CI gate templates, the `incident-diagnostician` and `confidence-gate` agents, the `aidlc-maintain` skill) but **not** the running trigger. You would add it in your CI or scheduler. Until then, a person starts Maintain too.
 
 ### 4.4 Example: a developer reviews code
 
-1. Developer types `/code-review` on a branch that changes `OrderService.java` and `pom.xml` (Spring Boot).
+1. Developer types `/standards-code-review` on a branch that changes `OrderService.java` and `pom.xml` (Spring Boot).
 2. The skill reads `docs/aidlc/standards/index.md`, matches `*.java` and the Spring Boot build file, and loads `java.md` and `spring-boot.md` (Spring Boot also loads Java).
 3. It reads `REVIEW.md` and, if present, the change's `spec.md` and `plan.md`.
 4. It reviews only the changed code and reports findings such as `JAVA-005 (Important) OrderService.java:88 ...`, with a fix for each.

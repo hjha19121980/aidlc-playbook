@@ -67,7 +67,7 @@ Every skill belongs to one group in [catalog/catalog.json](catalog/catalog.json)
 | **Design (11)** | `aidlc-design`, `solution-architecture`, `architecture-decision-record`, `api-design`, `data-modeling`, `threat-modeling`, `ui-ux-spec`, `nfr-capacity-planning`, `design-review`, `integration-design`, `platform-design` |
 | **Build (19)** | `aidlc-build`, `cobol-development`, `cobol-legacy-analysis`, `aidlc-analysis`, `analyze-repository`, `impact-analysis`, `knowledge-index`, `knowledge-graph`, `dependency-analysis`, `tech-debt-assessment`, `refactoring`, `api-implementation`, `database-migration`, `code-documentation`, `dependency-upgrade`, `legacy-modernization`, `framework-upgrade`, `secrets-and-config-management`, `knowledge-handoff-and-onboarding` |
 | **Test (12)** | `aidlc-test`, `test-strategy`, `unit-test-generation`, `e2e-test-authoring`, `performance-test`, `security-scan-review`, `accessibility-audit`, `test-data-generation`, `defect-triage`, `coverage-gap-analysis`, `contract-testing`, `mutation-testing` |
-| **Deploy (10)** | `aidlc-deploy`, `code-review`, `ci-cd-pipeline`, `infrastructure-as-code`, `containerization`, `change-request`, `release-readiness-review`, `feature-flag-rollout`, `rollback-and-disaster-recovery`, `sbom-and-license-compliance` |
+| **Deploy (10)** | `aidlc-deploy`, `standards-code-review`, `ci-cd-pipeline`, `infrastructure-as-code`, `containerization`, `change-request`, `release-readiness-review`, `feature-flag-rollout`, `rollback-and-disaster-recovery`, `sbom-and-license-compliance` |
 | **Maintain (11)** | `aidlc-maintain`, `incident-response`, `root-cause-analysis`, `runbook-authoring`, `observability-setup`, `slo-definition`, `vulnerability-triage`, `support-ticket-triage`, `cost-optimization`, `postmortem-and-lessons-learned`, `data-quality-and-pipeline-ops` |
 | **Git and GitHub (6)** | `git-commit`, `git-create-pr`, `git-review-pr`, `git-pr-comment`, `git-resolve-pr-conflicts`, `git-release-notes` |
 | **Foundations (8)** | `aidlc-workflow` (orchestrator, always installed), `aidlc-project-context`, `aidlc-policy-skill`, `aidlc-review-policy`, `aidlc-guardrails`, `aidlc-evals`, `aidlc-metrics`, `aidlc-connectors` |
@@ -95,7 +95,7 @@ install.ps1  -Skills 'grounded-research,generate-meeting-minutes' -Agents 'inten
 
 `standards/index.md` maps file extensions and manifests to documents. `standards/_template.md` is the starting point for a new language.
 
-**How review uses them.** The `code-review` skill and the `reviewer` agent read `docs/aidlc/standards/index.md`, match the changed files to the documents (a Spring Boot change also loads Java), read them in full, and cite the rule ID in every standards finding. `git-review-pr` runs the same procedure on a pull request, and `REVIEW.md` has a Standards pass. Local overrides in a document win over the baseline.
+**How review uses them.** The `standards-code-review` skill and the `reviewer` agent read `docs/aidlc/standards/index.md`, match the changed files to the documents (a Spring Boot change also loads Java), read them in full, and cite the rule ID in every standards finding. `git-review-pr` runs the same procedure on a pull request, and `REVIEW.md` has a Standards pass. Local overrides in a document win over the baseline.
 
 **Status.** The documents are a baseline from general industry practice, not an approved Capgemini standard. Have a language owner review each one and record local overrides before you enforce them. The installer creates the documents only if they are missing, so your edits survive a reinstall.
 

@@ -1,6 +1,6 @@
 # Coding standards index
 
-One document per language or framework. The `code-review` skill and the `reviewer` agent read this index first, detect the languages in the change, and load the matching documents.
+One document per language or framework. The `standards-code-review` skill and the `reviewer` agent read this index first, detect the languages in the change, and load the matching documents.
 
 ## How to choose the documents
 1. List the changed files. Match each extension or manifest in the **Detect by** column.

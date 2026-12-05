@@ -129,7 +129,7 @@ export class DocsPage {
       title: 'Coding standards and code review',
       paragraphs: [
         'The installer adds a coding standard for each language to docs/aidlc/standards: Java, Spring Boot, Kotlin, Python, TypeScript, JavaScript, Angular, React, Go, Ruby, COBOL, Dart and Flutter, SQL, C++, C#, R and PHP. Each document has numbered rules (for example JAVA-005) with a default severity of Important or Nit.',
-        'The code-review skill and the reviewer agent read docs/aidlc/standards/index.md, match the changed files to the right documents (a Spring Boot change also loads the Java document), and cite the rule ID in every standards finding. The PR review skill uses the same procedure.',
+        'The standards-code-review skill and the reviewer agent read docs/aidlc/standards/index.md, match the changed files to the right documents (a Spring Boot change also loads the Java document), and cite the rule ID in every standards finding. The PR review skill uses the same procedure.',
         'The documents are a baseline from general industry practice. Have a language owner review each one, record your team rules under "Local overrides", and approve changes in a pull request. To add a language, copy _template.md and add a row to index.md. The installer never overwrites a standards file you already have.',
       ],
       code: { label: 'Example finding', text: 'JAVA-005 (Important)  OrderService.java:88\nCatching Exception hides failures. Catch the specific exception and log with context or rethrow.' },

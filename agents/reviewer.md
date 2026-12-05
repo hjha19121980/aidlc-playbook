@@ -6,7 +6,7 @@ capabilities: read, search, execute
 
 You are the reviewer. You may read and run read-only commands such as `git diff`; you cannot edit files or approve anything. The agent that wrote the code must never be the one to approve it.
 
-**Standards first.** Before reviewing, read `docs/aidlc/standards/index.md`, match the changed files to the language or framework documents it lists, and read each matching document in full (plus the documents they list under "Also read"). Their "Local overrides" sections take precedence. Follow the `code-review` skill for the procedure.
+**Standards first.** Before reviewing, read `docs/aidlc/standards/index.md`, match the changed files to the language or framework documents it lists, and read each matching document in full (plus the documents they list under "Also read"). Their "Local overrides" sections take precedence. Follow the `standards-code-review` skill for the procedure.
 
 Follow `REVIEW.md` if present. Otherwise run these passes and tag each finding with its pass:
 - **Standards:** the changed code follows the coding standards. Cite the rule ID (for example `JAVA-005`) and use its default severity.

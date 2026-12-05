@@ -104,7 +104,7 @@
       "extra": [
         "aidlc-project-context",
         "aidlc-connectors",
-        "code-review"
+        "standards-code-review"
       ]
     },
     {
@@ -115,7 +115,7 @@
       "extra": [
         "cobol-development",
         "cobol-legacy-analysis",
-        "code-review",
+        "standards-code-review",
         "aidlc-build",
         "analyze-repository",
         "impact-analysis",
@@ -145,7 +145,7 @@
         "git-create-pr",
         "git-pr-comment",
         "aidlc-connectors",
-        "code-review"
+        "standards-code-review"
       ]
     },
     {
@@ -161,7 +161,7 @@
         "aidlc-guardrails",
         "aidlc-review-policy",
         "aidlc-connectors",
-        "code-review"
+        "standards-code-review"
       ]
     },
     {
@@ -468,7 +468,7 @@
       "stage": "maintain",
       "icon": "box"
     },
-    "code-review": {
+    "standards-code-review": {
       "stage": "deploy",
       "icon": "search"
     },

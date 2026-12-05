@@ -8,7 +8,7 @@ description: Review a pull request for correctness, security, tests, and require
 ## Steps
 1. Fetch context: `gh pr view <n> --json title,body,author,baseRefName,files,reviews` and `gh pr diff <n>`. For checks: `gh pr checks <n>`.
 2. Read the review policy `REVIEW.md` if present (passes, what counts as Important versus Nit, caps, exclusions) and follow it. Read the linked change folder (`docs/aidlc/changes/<id>/`: `intent.md`, `spec.md`, `plan.md`) and confirm the diff does what the plan intended and nothing outside it. Note when the change makes `AGENTS.md` outdated.
-3. **Apply the coding standards.** Run the `code-review` skill on the PR diff: match the changed files to the documents in `docs/aidlc/standards/index.md`, read them, and cite the rule ID (for example `PY-007`) in each standards finding. Merge those findings with the rest of the review.
+3. **Apply the coding standards.** Run the `standards-code-review` skill on the PR diff: match the changed files to the documents in `docs/aidlc/standards/index.md`, read them, and cite the rule ID (for example `PY-007`) in each standards finding. Merge those findings with the rest of the review.
 4. If there is no `REVIEW.md`, also review in this order, citing `file:line` for each finding:
    1. **Correctness:** logic errors, edge cases, error handling, concurrency.
    2. **Security and privacy:** injection, authz, secrets, unsafe deserialization, personal or regulated data.

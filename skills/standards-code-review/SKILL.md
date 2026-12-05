@@ -1,5 +1,5 @@
 ---
-name: code-review
+name: standards-code-review
 description: Review code (a diff, branch, or files) against the language coding standards in docs/aidlc/standards and REVIEW.md, citing rule IDs and ranking findings. Use for any code review before or alongside a pull request review.
 ---
 
