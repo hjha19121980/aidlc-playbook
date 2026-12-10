@@ -18,14 +18,14 @@ intent.md -> spec.md -> plan.md -> code + tests -> review + release -> incident.
 
 The commit history of those files is the audit trail: who asked for what, what the agent produced, who approved it.
 
-**The most important thing to understand:** this playbook is a set of *files*. Nothing in it runs by itself. Skills, agents, standards, and templates are Markdown and JSON that an AI assistant reads when a person asks it to do something. The assistant (a terminal AI agent, or GitHub Copilot in VS Code) is the thing that acts; the playbook tells it how to act, in what order, with which rules, and where it must stop.
+**The most important thing to understand:** this playbook is a set of *files*. Nothing in it runs by itself. Skills, agents, standards, and templates are Markdown and JSON that an AI assistant reads when a person asks it to do something. The assistant (Claude Code, or GitHub Copilot in VS Code) is the thing that acts; the playbook tells it how to act, in what order, with which rules, and where it must stop. The source files stay tool-neutral, and the installer writes them in each assistant's own format.
 
 ## 2. The parts and how they relate
 
 ```mermaid
 flowchart TB
     P["Person<br/>(product owner, engineer, reviewer...)"]
-    A["AI assistant<br/>terminal agent or GitHub Copilot"]
+    A["AI assistant<br/>Claude Code or GitHub Copilot"]
     subgraph Playbook["Files installed in your project"]
       S["Skills<br/>how to do a job"]
       AG["Agents<br/>focused helpers, limited tools"]
@@ -75,6 +75,13 @@ A skill is a Markdown file (`SKILL.md`) with a short description of *when to use
 | **Foundation skills** | Set up the rules the others rely on | `aidlc-project-context` (`AGENTS.md`), `aidlc-review-policy` (`REVIEW.md`), `aidlc-policy-skill`, `aidlc-guardrails`, `aidlc-evals`, `aidlc-metrics`, `aidlc-connectors` |
 | **Git skills** | Work with branches, pull requests, and reviews | `git-commit`, `git-create-pr`, `git-review-pr`, `git-pr-comment`, `git-resolve-pr-conflicts`, `git-release-notes` |
 | **Standards-driven skills** | Apply the language standards | `standards-code-review`, `cobol-development` |
+
+**How stage skills use specialist skills.** Each of the six stage skills ends with a **Consider also** section: a short list of conditional pointers in the form "if this is true, run that specialist skill". For example, `aidlc-plan` points to `compliance-and-privacy-review` when the intent involves personal data, and `aidlc-build` points to `impact-analysis` when the change touches shared code. The rules for these pointers:
+
+- **Conditional, not a checklist.** Run a specialist skill only when its trigger applies. Do not run the whole list.
+- **Optional and installable.** If the skill is not installed (role presets install a subset), the stage covers the point inline in its artifact.
+- **No gate and no hand-off.** A specialist skill never accepts a gate and never starts the next stage.
+- **Still advisory.** The pointers make the assistant very likely to suggest the right skill, but you can always run any skill yourself with its slash command.
 
 A skill is **advisory**: it makes the assistant very likely to follow the process, but it does not force it. Rules that must *always* hold need something deterministic behind them (a required CI check, branch protection, a protected-paths guard). That is what `aidlc-guardrails` and the templates in `docs/aidlc/guards/` and `docs/aidlc/templates/ci/` are for.
 
@@ -167,7 +174,7 @@ In words:
 
 ### 4.3 The three ways a conversation can start
 
-1. **A slash command.** `/aidlc-plan`, `/standards-code-review`, `/git-create-pr`. The assistant loads that exact skill. Works in the terminal agent and in Copilot Chat.
+1. **A slash command.** `/aidlc-plan`, `/standards-code-review`, `/git-create-pr`. The assistant loads that exact skill. Works in Claude Code and in Copilot Chat.
 2. **A plain request.** "Review this branch against our standards." The assistant matches the request to a skill description (that is why every skill starts with a "Use when..." description) and loads it. The slash command is more reliable; plain requests depend on the assistant choosing correctly.
 3. **An automated trigger (optional, not built in).** The Maintain design is that a script watches a metric, and when a control band is breached it starts the assistant non-interactively to diagnose and write a new `intent.md`. This repository ships the *pieces* (`docs/aidlc/monitoring/bands.yaml`, CI gate templates, the `incident-diagnostician` and `confidence-gate` agents, the `aidlc-maintain` skill) but **not** the running trigger. You would add it in your CI or scheduler. Until then, a person starts Maintain too.
 
@@ -199,7 +206,7 @@ If a rule must hold every time, put it in branch protection or CI, not only in a
 ```
 aidlc-playbook/
   skills/       91 skills. One folder each with SKILL.md. SOURCE OF TRUTH.
-  agents/       10 agent definitions (neutral tool capabilities). SOURCE OF TRUTH.
+  agents/       12 agent definitions (neutral tool capabilities). SOURCE OF TRUTH.
   standards/    Coding standard per language + index.md + _template.md. SOURCE OF TRUTH.
   mcp/          Connector definitions (servers/*.json) + README. SOURCE OF TRUTH.
   templates/    Files copied into user projects (docs/aidlc/*, AGENTS.md, REVIEW.md, evals/).
@@ -238,7 +245,7 @@ aidlc-playbook/
 ### What ends up in a user's project
 
 ```
-.claude/skills/  .claude/agents/                   terminal agent
+.claude/skills/  .claude/agents/                   Claude Code
 .github/skills/  .github/agents/  .github/prompts/ GitHub Copilot (+ a block in copilot-instructions.md)
 .mcp.json        .vscode/mcp.json                  connectors
 AGENTS.md  REVIEW.md                               project context, review policy
@@ -279,6 +286,8 @@ user opens the project in the assistant and types /aidlc-workflow
 ## 9. Quick answers
 
 **Is the orchestrator a program that runs the stages?** No. It is a skill that tracks state in `status.md` and recommends the next step. People (or a script you add) start each step.
+
+**Why do specialist skills not run automatically in each stage?** Skills are files the assistant reads; nothing runs by itself. A stage skill lists specialist skills under **Consider also** with a trigger for each, and the assistant (or you, with a slash command) runs the ones that apply. Plain requests depend on the assistant matching the skill description, so slash commands are more reliable. Rules that must always hold belong in CI or branch protection (section 5).
 
 **Do agents call other agents?** No. The main assistant calls them and gets reports back.
 

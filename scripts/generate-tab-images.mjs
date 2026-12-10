@@ -122,7 +122,7 @@ const write = (name, svg) => { writeFileSync(join(outDir, name), svg); console.l
   ${card(880, 80, 640, 340)}
   ${icon('folder', 912, 106, 1.5, '#8ec1ff')}
   <text x="958" y="136" font-size="24" font-weight="750" fill="#e8f0ff">my-project</text>`;
-  [['.claude/skills/', 'Terminal agent skills'], ['.github/skills/', 'Copilot skills'], ['.github/agents/', 'Copilot agents'], ['docs/aidlc/', 'Docs and status tracker']].forEach(([p, note], i) => {
+  [['.claude/skills/', 'Claude Code skills'], ['.github/skills/', 'Copilot skills'], ['.github/agents/', 'Copilot agents'], ['docs/aidlc/', 'Docs and status tracker']].forEach(([p, note], i) => {
     const y = 190 + i * 52;
     s += `${icon('check', 914, y - 16, 1.1, '#3ddc97', 2.4)}
     <text x="948" y="${y}" font-size="20" font-family="${MONO}" fill="#e8f0ff">${p}</text>

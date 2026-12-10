@@ -20,6 +20,16 @@ Prerequisite: a build and a test suite that each run locally with one command an
 8. Write `test-report.md` (`docs/aidlc/templates/test-report.md`): commands, literal output, coverage of each `R-n`, known gaps, and defects found. Attach the same evidence to the PR check run.
 9. For regression protection of the agent configuration itself, see `aidlc-evals`.
 
+## Consider also (only when the trigger applies)
+These specialist skills are optional. Run one only when its trigger is true and it is installed; if it is not installed, cover the point inline in the artifact. Do not run the whole list. A specialist skill never accepts a gate or starts the next stage.
+
+- No agreed test approach exists for the change: `test-strategy` before step 2.
+- Changed code has no tests, or critical user journeys or service boundaries are involved: `unit-test-generation`, `e2e-test-authoring`, or `contract-testing`.
+- Tests need realistic data: `test-data-generation` (synthetic only, never production data).
+- You do not know where the gaps are, or the code is AI-generated or high risk: `coverage-gap-analysis` or `mutation-testing`.
+- Non-functional targets are defined, the change is user-facing, or security matters: `performance-test`, `accessibility-audit`, or `security-scan-review`.
+- Defects turn up: `defect-triage`.
+
 ## Governance
 - Enforced: verification before done; no test edits during fixes.
 - Evidence: toolchain output, build log, screenshot diff, not the agent's prose.

@@ -20,6 +20,17 @@ Prerequisite: `intent.md` with status `accepted`, and policy skills (brand, secu
 ## Automation (optional, later)
 Once stable, make "intent accepted" the trigger for a non-interactive job that drafts `spec.md` and opens a pull request for review. The product owner's first involvement is then the review.
 
+## Consider also (only when the trigger applies)
+These specialist skills are optional. Run one only when its trigger is true and it is installed; if it is not installed, cover the point inline in the artifact. Do not run the whole list. A specialist skill never accepts a gate or starts the next stage.
+
+- The intent has no testable acceptance criteria yet: `user-stories-and-acceptance-criteria`.
+- The change adds or reshapes components, or makes a choice that is costly to reverse: `solution-architecture`, then `architecture-decision-record` for each such choice.
+- The change adds an API, stores or changes data, or connects systems asynchronously: `api-design`, `data-modeling`, or `integration-design`.
+- The design handles sensitive data, authentication, or external exposure: `threat-modeling`, plus `compliance-and-privacy-review` for regulated data.
+- The spec needs measurable performance, availability, or scale targets: `nfr-capacity-planning`.
+- The change is user-facing or uses an LLM or ML model: `ui-ux-spec` or `ai-feature-spec`.
+- Before asking the product owner to accept `spec.md`: `design-review`.
+
 ## Governance
 - Policy is applied while the spec is written, not discovered in review weeks later.
 - Log the spec, the prompt, and the policy skill versions in force. Flagged concerns go to named policy owners.

@@ -19,6 +19,16 @@ Prerequisite: none. Use the `intent-analyst` agent for the interview if availabl
 
 Intent can also arrive from a ticket or from an incident finding written by `aidlc-maintain`. The same steps apply.
 
+## Consider also (only when the trigger applies)
+These specialist skills are optional. Run one only when its trigger is true and it is installed; if it is not installed, cover the point inline in the artifact. Do not run the whole list. A specialist skill never accepts a gate or starts the next stage.
+
+- The source is a Jira ticket, a Confluence page, or a meeting or workshop transcript: `jira-to-markdown`, `confluence-to-markdown`, or `generate-meeting-minutes`. Run before step 2 so the interview starts from the real source.
+- The intent is vague, contradictory, or missing non-functional needs: `requirements-gap-analysis`.
+- More than one team, owner, or approver is affected: `stakeholder-analysis`.
+- The intent involves personal, health, or payment data, or data residency: `compliance-and-privacy-review`, and flag the Data Privacy Officer.
+- Funding or ordering against other work must be justified: `business-case` or `backlog-prioritization`.
+- A delivery, security, or operational risk is material, or the idea involves an unfamiliar domain or an LLM feature: `risk-assessment`, `grounded-research`, or `ai-feature-spec`.
+
 ## Governance
 - Evidence: the committed `intent.md` with author, timestamp, revision history.
 - Approver: product owner. Only an accepted intent starts Stage 2.

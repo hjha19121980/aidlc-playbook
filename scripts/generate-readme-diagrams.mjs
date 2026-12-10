@@ -119,6 +119,6 @@ const loopArcs = (cx, cy, R, nodeR) => {
     lines.push(cur);
     lines.forEach((ln, k) => (s += `<text x="${lx + 26}" y="${y + 36 + k * 24}" font-size="17" fill="#93a8d1">${ln}</text>`));
   });
-  s += `<text x="${lx}" y="${H - 62}" font-size="17" font-weight="650" fill="#8ec1ff">One source, installed for a terminal AI agent</text><text x="${lx}" y="${H - 38}" font-size="17" font-weight="650" fill="#8ec1ff">and for GitHub Copilot.</text>`;
+  s += `<text x="${lx}" y="${H - 62}" font-size="17" font-weight="650" fill="#8ec1ff">One source, installed for Claude Code</text><text x="${lx}" y="${H - 38}" font-size="17" font-weight="650" fill="#8ec1ff">and for GitHub Copilot.</text>`;
   write('aidlc-architecture.svg', s + close);
 }

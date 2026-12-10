@@ -26,6 +26,15 @@ Prerequisite: a written list of approvals the change process requires. Use `aidl
 6. **Rollback is the most rehearsed path.** One command, exercised regularly in staging.
 7. Use the `release-coordinator` agent to prepare `docs/aidlc/changes/<id>/release.md` (checklist, rollout, rollback, links to evidence).
 
+## Consider also (only when the trigger applies)
+These specialist skills are optional. Run one only when its trigger is true and it is installed; if it is not installed, cover the point inline in the artifact. Do not run the whole list. A specialist skill never accepts a gate or starts the next stage.
+
+- Every pull request that changes code in a language with a standard: `standards-code-review`; to post the review on the PR, `git-review-pr`.
+- The pipeline, container image, or infrastructure must be created or changed: `ci-cd-pipeline`, `containerization`, or `infrastructure-as-code`.
+- Before the production gate: `release-readiness-review` for a go or no-go recommendation, and `change-request` if a change board requires one.
+- The release is risky or user-visible: `feature-flag-rollout`, and `rollback-and-disaster-recovery` to confirm the rollback works.
+- Every release: `security-scan-review`, `sbom-and-license-compliance`, and `git-release-notes`.
+
 ## Governance
 Branch protection, a production gate with a named release manager, per-environment permission tiers, and findings, fixes, ratings, and approvals logged in PR history: the PR is the audit record.
 

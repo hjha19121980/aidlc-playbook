@@ -16,8 +16,8 @@ import { ImageSlotComponent } from '../shared/image-slot';
           <h1 class="h1">Ship software with AI, <span class="grad">with humans in charge.</span></h1>
           <p class="lead">
             AIDLC is a loop, not a line. Each stage commits one artifact the next stage reads, from intent to spec to plan to
-            tested code to a release, and each ends in a human approval gate. Ready-made skills and agents work in a terminal
-            AI agent and in GitHub Copilot.
+            tested code to a release, and each ends in a human approval gate. Ready-made skills and agents work in Claude Code
+            and in GitHub Copilot.
           </p>
           <div class="btn-row">
             <a class="btn btn-primary" routerLink="/get-started">Get Started <app-icon name="arrow-right" /></a>
@@ -145,7 +145,7 @@ export class IntroductionPage {
   ];
   protected readonly features: { icon: IconName; title: string; text: string }[] = [
     { icon: 'shield', title: 'Human in the loop', text: 'Every phase ends with an approval gate. Nothing ships without a person saying yes.' },
-    { icon: 'users', title: 'Two assistants, one source', text: 'Skills and agents are written once and installed for a terminal AI agent and for GitHub Copilot.' },
+    { icon: 'users', title: 'Two assistants, one source', text: 'Skills and agents are written once and installed for Claude Code and for GitHub Copilot.' },
     { icon: 'git-pull-request', title: 'Git built in', text: 'Create PRs, review, comment and resolve conflicts on GitHub or Azure DevOps.' },
     { icon: 'layers', title: 'Local first', text: 'Artifacts are Markdown in your repo. No data leaves your machine unless you decide.' },
   ];

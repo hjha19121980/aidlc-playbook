@@ -8,7 +8,7 @@ intent.md  ->  spec.md  ->  plan.md  ->  diff + tests  ->  PR + review findings 
 ```
 
 ## How to use
-1. Open the project in your AI coding assistant (the terminal agent or VS Code with Copilot Chat).
+1. Open the project in your AI coding assistant (Claude Code or VS Code with Copilot Chat).
 2. Run `/aidlc-workflow`. It reads `docs/aidlc/status.md` and tells you the stage of each change.
 3. Run the stage skill (`/aidlc-plan`, then `/aidlc-design`, and so on). Review what the agent drafts, edit it, and record your approval.
 4. Use the Git skills for commits, pull requests, reviews, comments, and conflicts.

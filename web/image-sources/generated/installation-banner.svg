@@ -33,7 +33,7 @@
   <g transform="translate(912 106) scale(1.5)" fill="none" stroke="#8ec1ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></g>
   <text x="958" y="136" font-size="24" font-weight="750" fill="#e8f0ff">my-project</text><g transform="translate(914 174) scale(1.1)" fill="none" stroke="#3ddc97" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></g>
     <text x="948" y="190" font-size="20" font-family="'Cascadia Code', Consolas, 'SF Mono', monospace" fill="#e8f0ff">.claude/skills/</text>
-    <text x="1180" y="190" font-size="16" fill="#93a8d1">Terminal agent skills</text><g transform="translate(914 226) scale(1.1)" fill="none" stroke="#3ddc97" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></g>
+    <text x="1180" y="190" font-size="16" fill="#93a8d1">Claude Code skills</text><g transform="translate(914 226) scale(1.1)" fill="none" stroke="#3ddc97" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></g>
     <text x="948" y="242" font-size="20" font-family="'Cascadia Code', Consolas, 'SF Mono', monospace" fill="#e8f0ff">.github/skills/</text>
     <text x="1180" y="242" font-size="16" fill="#93a8d1">Copilot skills</text><g transform="translate(914 278) scale(1.1)" fill="none" stroke="#3ddc97" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></g>
     <text x="948" y="294" font-size="20" font-family="'Cascadia Code', Consolas, 'SF Mono', monospace" fill="#e8f0ff">.github/agents/</text>

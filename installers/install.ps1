@@ -5,7 +5,7 @@
 .PARAMETER Target
   Folder to install into. Created if missing. Defaults to the current folder.
 .PARAMETER Tool
-  all (default), agent (terminal AI agent) or copilot (GitHub Copilot).
+  all (default), agent (Claude Code) or copilot (GitHub Copilot).
 .PARAMETER BaseUrl
   URL of the downloads folder of the deployed AIDLC Playbook, e.g. https://host/downloads
 .PARAMETER Skills
@@ -140,7 +140,7 @@ try {
   foreach ($s in $skipped) { Write-Host "Kept your existing $s" }
   Write-Host ''
   Write-Host 'Next steps:'
-  Write-Host "  1. Open $Target in your AI coding assistant (terminal agent or VS Code with Copilot Chat)."
+  Write-Host "  1. Open $Target in your AI coding assistant (Claude Code or VS Code with Copilot Chat)."
   Write-Host '  2. Run /aidlc-workflow'
   Write-Host '  3. Read docs\aidlc\README.md'
 }

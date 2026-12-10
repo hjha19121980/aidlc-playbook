@@ -28,6 +28,15 @@ Prerequisites: `intent.md` format (Stage 1), PR review and gates (Stage 5), a ro
 - Error rate breaches 3 sigma with a deploy in the window: trigger the existing rollback pipeline (pre-approved runbook).
 - PR cycle time trips a drift rule: write a report for engineering leadership.
 
+## Consider also (only when the trigger applies)
+These specialist skills are optional. Run one only when its trigger is true and it is installed; if it is not installed, cover the point inline in the artifact. Do not run the whole list. A specialist skill never accepts a gate or starts the next stage.
+
+- An incident is in progress: `incident-response`. Afterwards run `root-cause-analysis`, then `postmortem-and-lessons-learned`.
+- A service goes live, or an incident exposed blind spots: `observability-setup`, `slo-definition`, and `runbook-authoring`.
+- The finding is a dependency or platform vulnerability alert: `vulnerability-triage`.
+- The finding comes from support tickets: `support-ticket-triage`.
+- The finding is about spend or a data pipeline: `cost-optimization` or `data-quality-and-pipeline-ops`.
+
 ## Governance
 Tier boundaries come from version-controlled config; permissions deny production access; invocations, findings, and triage decisions are logged with timestamps; resulting changes pass the normal review gate; runbooks the agent may trigger were approved in advance.
 

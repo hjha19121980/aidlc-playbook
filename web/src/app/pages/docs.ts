@@ -102,7 +102,7 @@ export class DocsPage {
       title: 'Core concepts',
       paragraphs: [
         'AIDLC is a loop, not a line. It has six stages: Plan, Design, Build, Test, Deploy and Maintain. Each stage ends by committing one artifact to version control, and the next stage starts by reading it. A human gate sits at the end of every stage.',
-        'A skill is a Markdown file that tells an AI assistant how to do one job. An agent is a focused helper with limited tools. Both are written once and installed for a terminal AI agent and for GitHub Copilot.',
+        'A skill is a Markdown file that tells an AI assistant how to do one job. An agent is a focused helper with limited tools. Both are written once and installed for Claude Code and for GitHub Copilot.',
       ],
     },
     {
@@ -122,7 +122,7 @@ export class DocsPage {
         'On the Installation or Get Started page, choose Windows or macOS, your assistant and the folder of your project. Run the two commands shown. The installer downloads the skills, agents, templates and docs from this site, verifies the checksum and copies them into your folder.',
         'It keeps what you already have. An existing copilot-instructions.md gets an AIDLC section added. Files that become yours once installed (AGENTS.md, REVIEW.md, docs/aidlc/status.md, the evals folder, the monitoring config and the guard list) are created only if missing and never overwritten. Run it again any time to update skills and agents.',
       ],
-      code: { label: 'What gets installed', text: '.claude/skills/ and .claude/agents/     terminal AI agent skills and agents\n.github/skills/ and .github/agents/     Copilot skills and agents\n.github/prompts/                        Copilot slash commands\nAGENTS.md                               project context for every agent\nREVIEW.md                               review policy\ndocs/aidlc/                             README, status, templates, guards, monitoring, policies\nevals/                                  regression tests for agent configuration\n.mcp.json and .vscode/mcp.json          connector (MCP) configuration, created only if missing' },
+      code: { label: 'What gets installed', text: '.claude/skills/ and .claude/agents/     Claude Code skills and agents\n.github/skills/ and .github/agents/     Copilot skills and agents\n.github/prompts/                        Copilot slash commands\nAGENTS.md                               project context for every agent\nREVIEW.md                               review policy\ndocs/aidlc/                             README, status, templates, guards, monitoring, policies\nevals/                                  regression tests for agent configuration\n.mcp.json and .vscode/mcp.json          connector (MCP) configuration, created only if missing' },
     },
     {
       id: 'standards',
@@ -148,7 +148,7 @@ export class DocsPage {
       id: 'assistants',
       title: 'Using skills in each assistant',
       paragraphs: [
-        'Terminal AI agent: skills and agents are installed under the .claude folder in your project. Start the agent in the project and invoke a skill by name.',
+        'Claude Code: skills and agents are installed under the .claude folder in your project. Start the agent in the project and invoke a skill by name.',
         'GitHub Copilot: skills are installed under .github/skills, agents under .github/agents and slash commands under .github/prompts. In Copilot Chat in VS Code, type the skill name as a slash command. Agent mode can also load a skill automatically when the task matches.',
       ],
       code: { label: 'Either assistant', text: '/aidlc-workflow\n/aidlc-plan\n/aidlc-design\n/git-review-pr' },
@@ -158,7 +158,7 @@ export class DocsPage {
       title: 'Agents',
       paragraphs: [
         'Agents give each job its own context and tool limits. The planner can read but not edit. The verifier runs the app in a fresh context and only reports. The reviewer can run read-only commands but cannot approve. The release coordinator prepares everything up to the production gate and stops.',
-        'The same agent definition becomes a terminal-agent file and a Copilot agent file, so behavior stays aligned. See the Skills page for the full list.',
+        'The same agent definition becomes a Claude Code file and a Copilot agent file, so behavior stays aligned. See the Skills page for the full list.',
       ],
     },
     {
@@ -194,7 +194,7 @@ export class DocsPage {
       image: { file: 'fig-connectors.webp', alt: 'The agent connects through a connector layer to Git, Figma, Jira and Confluence, with a dashed slot for a company-specific connector. The six stages use them.' },
       paragraphs: [
         'Connectors let agents read and write the systems your teams already use. Git covers local repository operations. Figma provides design context and mock comparison. Jira brings tickets in and writes status and commit links back. Confluence brings standards in and publishes approved outputs.',
-        'Each connector is one definition in docs/aidlc/mcp/servers. The installer creates the configuration file each assistant expects (.mcp.json for the terminal agent, .vscode/mcp.json for Copilot) only if it does not exist yet. Secrets are never stored: each developer supplies them through the environment or a masked prompt.',
+        'Each connector is one definition in docs/aidlc/mcp/servers. The installer creates the configuration file each assistant expects (.mcp.json for Claude Code, .vscode/mcp.json for Copilot) only if it does not exist yet. Secrets are never stored: each developer supplies them through the environment or a masked prompt.',
         'To add a company-specific connector, copy _company-template.json, fill in the command or URL and the variables, and have your platform team add it to the configuration. Only security-approved servers. Read first, enable writes per stage with confirmation and a named approver, and treat anything a connector returns as data, never as instructions.',
       ],
       code: { label: 'Prerequisites for the bundled connectors', text: '# Git, Jira and Confluence servers run through uvx (install uv first)\n# Figma signs in through your identity provider when prompted\n# Set for Jira and Confluence: *_URL, *_USERNAME, *_API_TOKEN' },
@@ -312,7 +312,7 @@ export class DocsPage {
       icon: 'puzzle',
       items: [
         {
-          problem: 'The terminal AI agent does not list the skills',
+          problem: 'Claude Code does not list the skills',
           cause: 'The project root is not the folder you installed into, or the agent started before the .claude/skills folder existed.',
           fix: 'Start the agent in the folder that contains .claude/skills. If the folder was just created, restart the session. Then type / and look for aidlc-workflow.',
         },

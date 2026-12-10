@@ -14,7 +14,7 @@ import { ImageSlotComponent } from '../shared/image-slot';
       <div class="section-head">
         <span class="eyebrow"><app-icon name="puzzle" /> Skills and agents</span>
         <h1 class="h1">{{ total }} skills and {{ agentTotal }} agents, <span class="grad">for every stage</span></h1>
-        <p class="lead">Each skill and agent is written once and installed for a terminal AI agent and for GitHub Copilot. Filter by stage, then install only what your role needs.</p>
+        <p class="lead">Each skill and agent is written once and installed for Claude Code and for GitHub Copilot. Filter by stage, then install only what your role needs.</p>
         <div class="btn-row"><a class="btn btn-primary" routerLink="/installation" fragment="download"><app-icon name="download" /> Choose what to install</a></div>
       </div>
       <app-image-slot class="banner" file="skills-banner.webp" alt="The aidlc-workflow skill connected to AIDLC phase skills and Git operation skills" ratio="16 / 5"

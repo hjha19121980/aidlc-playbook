@@ -51,7 +51,7 @@ const servers = existsSync(mcpDir)
   : [];
 const inputId = (name) => name.toLowerCase();
 
-// Terminal agent: .mcp.json (secrets and settings come from the developer's environment)
+// Claude Code: .mcp.json (secrets and settings come from the developer's environment)
 const agentMcp = () => ({
   mcpServers: Object.fromEntries(servers.map((s) => [
     s.name,

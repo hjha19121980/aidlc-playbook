@@ -170,7 +170,7 @@ const STAGES = ['Plan', 'Design', 'Build', 'Test', 'Deploy', 'Maintain'];
     s += `<rect x="70" y="${y}" width="230" height="60" rx="30" fill="#0b1733" stroke="#24407e" stroke-width="1.5"/><text x="185" y="${y + 38}" text-anchor="middle" font-size="20" font-weight="700" fill="#e8f0ff">${n}</text><path class="flow" d="M300 ${y + 30} C390 ${y + 30} 400 440 480 440" />`;
   });
   s += card(480, 300, 420, 280, 24, '#2ad4ff') + `<rect x="504" y="324" width="372" height="40" rx="20" fill="#5b9bff" fill-opacity=".14" stroke="#5b9bff" stroke-opacity=".5"/><text x="690" y="351" text-anchor="middle" font-size="16" font-weight="700" fill="#8ec1ff">Connector layer (MCP)</text>
-  ${tile(630, 386, 120, 'sparkles', 3)}<text x="690" y="548" text-anchor="middle" font-size="26" font-weight="800" fill="#e8f0ff">Agent</text><text x="690" y="572" text-anchor="middle" font-size="15" fill="#93a8d1">terminal agent or Copilot</text>`;
+  ${tile(630, 386, 120, 'sparkles', 3)}<text x="690" y="548" text-anchor="middle" font-size="26" font-weight="800" fill="#e8f0ff">Agent</text><text x="690" y="572" text-anchor="middle" font-size="15" fill="#93a8d1">Claude Code or Copilot</text>`;
   const systems = [
     ['Git', 'Branch, diff, history', 'branch', false],
     ['Figma', 'Design context and mock comparison', 'pencil', false],

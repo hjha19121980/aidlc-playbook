@@ -14,7 +14,7 @@ import { SkillsDownloaderComponent } from '../shared/skills-downloader';
       <div>
         <span class="eyebrow"><app-icon name="rocket" /> Get Started</span>
         <h1 class="h1">From zero to your first phase <span class="grad">in four steps</span></h1>
-        <p class="lead">You need Git and an AI coding assistant: a terminal AI agent or GitHub Copilot in VS Code. Windows and macOS are supported.</p>
+        <p class="lead">You need Git and an AI coding assistant: Claude Code or GitHub Copilot in VS Code. Windows and macOS are supported.</p>
         <div class="btn-row">
           <a class="btn btn-ghost" routerLink="/installation"><app-icon name="download" /> Other install options</a>
           <a class="btn btn-ghost" routerLink="/docs"><app-icon name="book" /> Read the docs</a>
@@ -48,8 +48,8 @@ import { SkillsDownloaderComponent } from '../shared/skills-downloader';
         <span class="num">3</span>
         <div>
           <h2>Open your assistant and start the workflow</h2>
-          <p class="muted">Open the project in your terminal AI agent or in VS Code with Copilot Chat, then run:</p>
-          <app-code-block label="Terminal agent or Copilot Chat" code="/aidlc-workflow" />
+          <p class="muted">Open the project in Claude Code or in VS Code with Copilot Chat, then run:</p>
+          <app-code-block label="Claude Code or Copilot Chat" code="/aidlc-workflow" />
           <p class="muted">It creates <code>docs/aidlc/status.md</code> and points you to the first phase, Plan.</p>
         </div>
       </article>

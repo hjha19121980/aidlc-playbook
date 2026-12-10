@@ -7,7 +7,8 @@
 }
 .bar { display: flex; align-items: center; gap: 1rem; height: 4rem; }
 .brand { display: inline-flex; align-items: center; gap: 0.6rem; color: var(--text); font-weight: 600; font-size: 1.05rem; text-decoration: none !important; }
-.org-logo { width: 2.5rem; height: 2.5rem; object-fit: contain; flex: none; }
+.org-logo { width: auto; height: 2rem; object-fit: contain; flex: none; }
+.brand span { padding-left: 0.75rem; border-left: 1px solid color-mix(in srgb, var(--text) 35%, transparent); line-height: 2rem; }
 @media (max-width: 420px) { .brand span { display: none; } }
 .brand b { background: linear-gradient(100deg, var(--primary), var(--primary-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 

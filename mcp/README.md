@@ -18,7 +18,7 @@ Connectors let agents read and write the systems your teams already use. One too
 Files whose name starts with an underscore are templates and are never generated.
 
 ## Generated files
-- Terminal AI agent: `.mcp.json` at the project root.
+- Claude Code: `.mcp.json` at the project root.
 - GitHub Copilot in VS Code: `.vscode/mcp.json` (secrets are prompted for, not stored).
 
 Both are created only if missing; an existing file is never overwritten. If you already have one, merge the servers from `docs/aidlc/mcp/servers/` by hand.

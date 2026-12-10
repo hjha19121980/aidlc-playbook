@@ -8,7 +8,7 @@
 #
 # Options:
 #   --target <dir>     Folder to install into (created if missing). Default: current folder.
-#   --tool <name>      all (default), agent (terminal AI agent) or copilot (GitHub Copilot).
+#   --tool <name>      all (default), agent (Claude Code) or copilot (GitHub Copilot).
 #   --base-url <url>   URL of the downloads folder of the deployed AIDLC Playbook.
 #   --zip <file>       Install from a zip you already downloaded.
 #   --skills <a,b,c>   Install only these skills (aidlc-workflow is always included). Default: all.
@@ -167,6 +167,6 @@ echo "Installed $installed files into $target"
 for k in $kept; do echo "Kept your existing $k"; done
 echo
 echo "Next steps:"
-echo "  1. Open $target in your AI coding assistant (terminal agent or VS Code with Copilot Chat)."
+echo "  1. Open $target in your AI coding assistant (Claude Code or VS Code with Copilot Chat)."
 echo "  2. Run /aidlc-workflow"
 echo "  3. Read docs/aidlc/README.md"

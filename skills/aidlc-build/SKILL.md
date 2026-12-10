@@ -29,6 +29,17 @@ Prerequisites: `spec.md` accepted; project context file `AGENTS.md` (see `aidlc-
 ## Legacy systems
 Name one source of truth per artifact (see `aidlc-workflow`). Link ticket IDs and commit SHAs both ways.
 
+## Consider also (only when the trigger applies)
+These specialist skills are optional. Run one only when its trigger is true and it is installed; if it is not installed, cover the point inline in the artifact. Do not run the whole list. A specialist skill never accepts a gate or starts the next stage.
+
+- The codebase is unfamiliar or large: `analyze-repository` first, then `knowledge-index` or `knowledge-graph` for big estates.
+- The change touches shared code, data, or interfaces: `impact-analysis` before writing `plan.md`.
+- The plan restructures code or pays down debt: `refactoring` or `tech-debt-assessment`.
+- The plan adds an endpoint or changes the schema: `api-implementation` or `database-migration`.
+- The plan upgrades a dependency or framework: `dependency-analysis`, then `dependency-upgrade` or `framework-upgrade`.
+- The code is COBOL, JCL, or mainframe: `cobol-legacy-analysis`, then `cobol-development`; for a wider disposition plan, `legacy-modernization`.
+- The change handles credentials or configuration: `secrets-and-config-management`. If behavior or setup changes, finish with `code-documentation`.
+
 ## Governance
 Design review happens before code, when changing course is editing a document. Plan and acceptance are logged. Guardrails come from repository configuration so they apply to every session.
 

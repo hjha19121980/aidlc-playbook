@@ -156,7 +156,7 @@ const shq = (s: string) => `'${s.replace(/'/g, `'\\''`)}'`; // POSIX single-quot
 export class SkillsDownloaderComponent {
   protected readonly tools: { id: Tool; label: string }[] = [
     { id: 'all', label: 'Both assistants' },
-    { id: 'agent', label: 'Terminal AI agent' },
+    { id: 'agent', label: 'Claude Code' },
     { id: 'copilot', label: 'GitHub Copilot' },
   ];
   protected readonly roles = ROLES;
