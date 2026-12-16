@@ -1,0 +1,6 @@
+{
+  "navigationFallback": {
+    "rewrite": "/index.html",
+    "exclude": ["/downloads/*", "/*.{css,js,svg,png,jpg,ico,webp,woff2,txt,json,map}"]
+  }
+}
